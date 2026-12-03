@@ -36,8 +36,9 @@ button:focus-visible,textarea:focus-visible{outline:2px solid var(--mint);outlin
 .ed{border-right:1px solid var(--line);display:flex;flex-direction:column}
 .tab{display:flex;align-items:center;gap:8px;padding:0 16px;height:40px;border-bottom:1px solid var(--line);color:var(--mut);font-size:14px;background:var(--pan)}
 .tab b{color:var(--ink);font-weight:500;border-bottom:2px solid var(--mint);padding:9px 2px}
-.code{display:flex}.code.rai{height:236px}.code.kh{height:124px}
-.ed .help{margin-top:auto}
+.code{display:flex}.code.rai{height:42vh;min-height:220px}.code.kh{height:124px}
+/* desktop: the editor column stays in view and the ร่าย box takes all the height left */
+@media(min-width:900px){.ed{position:sticky;top:var(--barh,64px);height:calc(100vh - var(--barh,64px));align-self:start}.code.rai{flex:1;height:auto;min-height:200px}}
 .tab.kh{border-top:1px solid var(--line)}
 .sec.top{margin-top:8px}
 .gut{flex:none;width:46px;padding:14px 12px 14px 0;text-align:right;color:var(--dim);font:400 16px/32px var(--f);overflow:hidden;user-select:none;background:var(--bg)}
@@ -219,7 +220,7 @@ footer b{color:var(--mut)}
     <div class="tab"><b>ส่วนร่าย</b><span id="raiInfo"></span></div>
     <div class="code rai">
       <div class="gut" id="gutR" aria-hidden="true"></div>
-      <textarea id="inRai" spellcheck="false" wrap="off" aria-label="ส่วนร่าย" placeholder="พิมพ์วรรคร่ายที่นี่ คั่นวรรคด้วยช่องว่างหรือขึ้นบรรทัดใหม่"></textarea>
+      <textarea id="inRai" spellcheck="false" wrap="off" aria-label="ส่วนร่าย" placeholder="พิมพ์วรรคร่ายที่นี่"></textarea>
     </div>
     <div class="tab kh"><b>ส่วนโคลงสองสุภาพ</b><span>3 วรรค ใส่คำสร้อย 2 คำต่อท้ายได้</span></div>
     <div class="code kh">
@@ -732,6 +733,8 @@ document.querySelector('.mnav').addEventListener('click',e=>{const b=e.target.cl
 $('mobsum').addEventListener('click',e=>{if(e.target.id==='toBoard')setView('board')});
 setView('write');
 const roEx=new ResizeObserver(()=>drawEx());roEx.observe($('exs'));
+const barh=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');
+barh();new ResizeObserver(barh).observe(document.querySelector('.bar'));
 const ro=new ResizeObserver(()=>arcs());ro.observe(stage);ro.observe($('poem'));
 if(document.fonts){document.fonts.ready.then(arcs);document.fonts.addEventListener('loadingdone',arcs)}
 window.addEventListener('load',()=>{arcs();drawEx()});if(document.fonts)document.fonts.ready.then(drawEx);
