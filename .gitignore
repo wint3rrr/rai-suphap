@@ -1,0 +1,10 @@
+# design mock-ups made while choosing the look; not part of the site
+styles.html
+styles2.html
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
